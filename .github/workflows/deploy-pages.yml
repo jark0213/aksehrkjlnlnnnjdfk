@@ -142,7 +142,7 @@ jobs:
           curl -sS -H "Authorization: Bearer $GITHUB_TOKEN" \
                -H "Accept: application/vnd.github+json" \
                "https://api.github.com/repos/$REPO/actions/runs/$RUN/artifacts" > artifacts.json
-          IDS=$(jq -r '.artifacts[] | select(.name=="github-pages") | .id' artifacts.json)
+          IDS=$(jq -r '.artifacts[]? | select(.name=="github-pages") | .id' artifacts.json || true)
           for id in $IDS; do
             echo "Deleting artifact id=$id"
             curl -sS -X DELETE -H "Authorization: Bearer $GITHUB_TOKEN" \
